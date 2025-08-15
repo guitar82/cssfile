@@ -1,0 +1,65 @@
+
+/* ===== Maggie's Bistro Custom Category Styles ===== */
+
+/* Adjustable gap size */
+:root {
+  --drink-gap: 8px;
+}
+
+/* Grid category gap */
+.category-grid,
+[data-category-list],
+.Catalog-categoryGrid,
+.Storefront-categoryGrid {
+  display: grid;
+  gap: var(--drink-gap);
+}
+
+/* Vertical list category gap */
+.category-list .category-item,
+ul[class*="category"] li,
+a[class*="CategoryCard"],
+a[class*="category-card"] {
+  display: block;
+  margin-bottom: var(--drink-gap);
+}
+
+/* Extra gap for drink-related categories */
+a[href*="/drinks"],
+a[href*="/drink"],
+a[href*="/coffee"],
+a[href*="/tea"],
+a[href*="/matcha"],
+a[href*="/beverages"] {
+  margin-bottom: calc(var(--drink-gap) + 6px);
+}
+
+/* Tighten last item so no extra gap at end */
+a[href*="/drinks"]:last-child,
+a[href*="/drink"]:last-child,
+a[href*="/coffee"]:last-child,
+a[href*="/tea"]:last-child,
+a[href*="/matcha"]:last-child,
+a[href*="/beverages"]:last-child {
+  margin-bottom: var(--drink-gap);
+}
+
+/* Hide "Browse by Category" heading */
+h2:contains("Browse by Category"),
+h3:contains("Browse by Category") {
+  display: none !important;
+}
+
+/* If it's wrapped in a container with a class or data attribute */
+.category-header,
+.store-category-header,
+[data-testid="category-navigation-header"] {
+  display: none !important;
+}
+
+/* Small screens tweak */
+@media (max-width: 640px) {
+  :root {
+    --drink-gap: 10px;
+  }
+}
